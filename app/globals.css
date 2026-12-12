@@ -121,7 +121,6 @@ body {
   left: 50%;
 }
 
-
 /* carousel  */
 
 .carousel {
@@ -141,4 +140,15 @@ body {
   padding: 1.25rem;
   border: 1px solid #e5e7eb;
   background: #ffffff;
+}
+
+/* masonry design */
+
+.masonry {
+  column-count: 3;
+  column-gap: 1rem;
+}
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 1rem;
 }

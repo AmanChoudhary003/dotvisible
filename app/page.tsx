@@ -1,9 +1,129 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { act, useState } from "react";
 import SwiperCards from "./components/swipercards";
 import FlexCarousel from "./components/flexcarousel";
 
+// flexcarousel content
+const flexCarouselContent = [
+  {
+    src: "/images/flexcarousel/dhsfjklsdfads.jpg",
+    alt: "",
+    title: "",
+  },
+  {
+    src: "/images/flexcarousel/fhjsdklfkadsf.jpg",
+    alt: "",
+    title: "",
+  },
+  {
+    src: "/images/flexcarousel/fsdfadsfasdfdasfaedfa.jpg",
+    alt: "",
+    title: "",
+  },
+  {
+    src: "/images/flexcarousel/fsdfdshfghgf.jpg",
+    alt: "",
+    title: "",
+  },
+  {
+    src: "/images/flexcarousel/gdfgfdgdsfgdsf.jpg",
+    alt: "",
+    title: "",
+  },
+  {
+    src: "/images/flexcarousel/gfdgdfgdfgdfg.jpg",
+    alt: "",
+    title: "",
+  },
+  {
+    src: "/images/flexcarousel/hgfhdfghfghhd.jpg",
+    alt: "",
+    title: "",
+  },
+  {
+    src: "/images/flexcarousel/hgfhfghfghdfg.jpg",
+    alt: "",
+    title: "",
+  },
+  {
+    src: "/images/flexcarousel/kldfhsdjklfkadls.jpg",
+    alt: "",
+    title: "",
+  },
+];
+
+//showcase images
+
+const showcaseImg = [
+  "1a75f47c17ed1b3e2b58c20d3287228a402358c4.png",
+
+  "99aaf4c456e55148efe4a191d55e9371861991be.png",
+
+  "5048117f3100fb8a0bb302470cc9b61dde68fae7.png",
+
+  "810047969417078ec17c44eb65c93ea906ab2b91.png",
+
+  "d764117b9301d462c581ccf262599c2fc4bb73f8.png",
+
+  "e5c5ba6d7af558e370f98d304d34631d263e7c66.png",
+];
+
+const services = [
+  {
+    id: "cinema",
+    heading: "Cinema Advertising",
+    para: "Reach Local Families",
+    para2: "IN THE MIDDLE OF THE MOVIE MAGIC.",
+    imgSrc: "sev1.png",
+    backgroundImg: "fgdfa.png",
+  },
+
+  {
+    id: "airport",
+    heading: "Airport Ads",
+    para: "Connect with Premium Customers",
+    para2: "IN THE MIDDLE OF THE MOVIE MAGIC.",
+    imgSrc: "sev2.png",
+    backgroundImg: "gflkdjfasd.png",
+  },
+
+  {
+    id: "digital",
+    heading: "Digital Marketing",
+    para: "Get More Customers",
+    para2: "IN THE MIDDLE OF THE MOVIE MAGIC.",
+    imgSrc: "sev3.png",
+    backgroundImg: "fdshlkasdf.png",
+  },
+
+  {
+    id: "outdoor",
+    heading: "Outdoor Advertising",
+    para: "Make Your Brand Popular in the City",
+    para2: "IN THE MIDDLE OF THE MOVIE MAGIC.",
+    imgSrc: "sev4.png",
+    backgroundImg: "fdklfjhasdfkas.png",
+  },
+  {
+    id: "print",
+    heading: "Print Media",
+    para: "Build Customer Trust",
+    para2: "IN THE MIDDLE OF THE MOVIE MAGIC.",
+    imgSrc: "sev5.png",
+    backgroundImg: "dlfhdslkfasdf.png",
+  },
+];
 export default function Home() {
+  const [isServiceOpen, setServiceOpen] = useState<string>("");
+
+  const showService = (id: any) => {
+    setServiceOpen((prevId) => (prevId === id ? null : id));
+  };
+
+  const activeService = services.find((s) => s.id === isServiceOpen);
   return (
     <div className="">
       <div className="min-h-screen  w-full py-10 homeBanner relative">
@@ -45,12 +165,13 @@ export default function Home() {
 
         <div className="w-full h-50 md:h-100">
           <FlexCarousel
+            items={flexCarouselContent}
             preset="liquid"
             intro="rise"
             cardHeight={0.5}
             gap={12}
             squeeze={0.2}
-            focusOnClick
+            // focusOnClick
             captions
             fit="natural"
             radius={0}
@@ -64,9 +185,9 @@ export default function Home() {
             dispersion={0.45}
             liquid={0}
             followCursor={false}
-            autoplay={false}
-            interval={4}
-            captureWheel
+            autoplay={true}
+            interval={3}
+            // captureWheel
           />
         </div>
         <div className="text-end">
@@ -78,19 +199,128 @@ export default function Home() {
       <div>
         <div className="sm:flex md:flex-row-reverse justify-between">
           <p className="">03 — The solution</p>
-          <p className="text-2xl">
+          <p className="text-2xl md:text-6xl">
             <span className="text-(--color-highlight) ">Everywhere</span> your{" "}
             <br /> brand needs to be
           </p>
         </div>
+        <div className="lg:h-160 my-5 lg:overflow-hidden">
+          <div className="flex items-center justify-center flex-wrap ">
+            {showcaseImg.map((img, index) => {
+              return (
+                <div
+                  key={index}
+                  className="w-40 h-40 sm:w-60 sm:h-50 lg:w-130 0 lg:h-70 m-2 relative rounded-2xl overflow-hidden transition-all ease-in-out duration-300 lg:hover:h-80 lg:hover:w-170"
+                >
+                  <Image
+                    src={`/images/showcase/${img}`}
+                    alt="dotvisible_showcaseImg"
+                    fill
+                  />
+                </div>
+              );
+            })}
+          </div>
+        </div>
+        <p className="text-2xl md:text-6xl  font-medium text-end">
+          We plan it, create it, put it out <br /> there and{" "}
+          <span className="text-(--color-highlight) ">grow</span> your your
+          brand .
+        </p>
+      </div>
+      <div className=" my-10 relative">
+        <div className="flex h-100 md:min-h-190 w-full items-center justify-center  flex-wrap rounded-2xl bg-black p-6">
+          <p
+            style={{
+              backgroundImage: `url("/images/a4342dd266f5a42a174f9871d95ffecc94471925.png")`,
+              WebkitBackgroundClip: "text",
+              backgroundClip: "text",
+            }}
+            className="w-full bg-cover bg-center text-transparent font-black uppercase tracking-tight text-4xl sm:text-8xl text-center select-none"
+          >
+            DON'T JUST BE IN THE MARKET. <br />
+            BE IMPOSSIBLE TO MISS.
+          </p>
+          <p className="w-full text-(--color-highlight) text-center">WITH</p>
+          <Image
+            className="w-170 md:h-70"
+            height={100}
+            width={200}
+            src={`/images/brandlogowhite.svg`}
+            alt="dotvisible_brand_logo_white"
+          />
+        </div>
+        <div className="mt-10">
+          <p className="text-2xl text-center text-(--color-highlight)">
+            Let’s see where we can place
+          </p>
+          <p className="text-6xl md:text-8xl font-bold text-center">
+            YOUR BRAND
+          </p>
 
-        <div>
+          <div className="mt-10 flex items-center justify-center flex-wrap relative z-10">
+            {services.map((service, index) => {
+              return (
+                <div
+                  key={service.id}
+                  onClick={() => {
+                    showService(service.id);
+                  }}
+                  className="bg-(--color-highlight) w-50 sm:w-55 h-60 m-2 p-2 rounded-2xl button"
+                >
+                  <div className="w-full h-30 mb-5 relative overflow-hidden rounded-xl">
+                    <Image
+                      fill
+                      src={`/images/service/${service.imgSrc}`}
+                      alt={`dotvisible_serviceImg-${service.heading}`}
+                    />
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <div className="w-[95%] text-white">
+                      <p className="text-md font-medium">{service.heading}</p>
+                      <p className="text-[.8rem]">{service.para}</p>
+                    </div>
+                    <div className="w-7 h-7 p-2 bg-black rounded-[50%] relative">
+                      <Image
+                        fill
+                        src={`/images/fdskafhasdflkasdhfs.svg`}
+                        alt="arrow_left"
+                      />
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          <div className="p-20 absolute flex justify-center items-center w-full h-full top-0 left-0">
+            {activeService && (
+              <div className="p-10 bg-white text-white w-full lg:h-200 relative border-b border-white z-20 rounded-2xl overflow-hidden">
+                <Image
+                  fill
+                  src={`/images/service/${activeService.imgSrc}`}
+                  alt={`dotvisible_serviceImg-${activeService.heading}`}
+                  className="-z-20"
+                />
+                <Image
+                  width={100}
+                  height={100}
+                  src={`/images/brandlogowhite.svg`}
+                  alt="dotvisible_logo_white"
+                  className="w-100 h-20"
+                />
 
-
-          
+                <h2 className="text-2xl font-bold mb-2">
+                  {activeService.heading}
+                </h2>
+                <p className="text-gray-700 leading-relaxed">
+                  {activeService.para}
+                </p>
+                <div className="w-full h-full bg-black/70 absolute top-0 left-0 -z-10"></div>
+              </div>
+            )}
+          </div>
         </div>
       </div>
-
     </div>
   );
 }
