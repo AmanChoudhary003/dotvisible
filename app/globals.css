@@ -3,9 +3,13 @@
 :root {
   --color-highlight: #e8540f;
   --color-primary: #fffae7;
+  --font-sans: var(--font-poppins), sans-serif;
 }
+
 body {
   background-color: var(--color-primary);
+  font: var(--font-sans);
+
 }
 .button {
   cursor: pointer;
@@ -151,4 +155,32 @@ body {
 .masonry-item {
   break-inside: avoid;
   margin-bottom: 1rem;
+}
+
+/* colorful border */
+.rainbow-box {
+  position: relative;
+  border-radius: 30px;
+  background: transparent;
+}
+.rainbow-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 2px; /* Border thickness */
+  border-radius: 30px; /* Match the parent's border-radius */
+  background: linear-gradient(
+    to right,
+    #fee8c8 0%,
+    #feb95c 25%,
+    #ed5c19 50%,
+    #b32a05 75%,
+    #2e1259 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
 }

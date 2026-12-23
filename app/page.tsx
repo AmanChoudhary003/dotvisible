@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { act, useState } from "react";
+import { useState } from "react";
 import SwiperCards from "./components/swipercards";
 import FlexCarousel from "./components/flexcarousel";
 
@@ -75,8 +75,9 @@ const services = [
   {
     id: "cinema",
     heading: "Cinema Advertising",
-    para: "Reach Local Families",
-    para2: "IN THE MIDDLE OF THE MOVIE MAGIC.",
+    subHeading: "Reach Local Families",
+    subHeading2: "IN THE MIDDLE OF THE MOVIE MAGIC.",
+    para: "Choose cinema chains, screens and locations, including PVR INOX and Cinepolis. Put your brand on the big screen and capture audience attention.",
     imgSrc: "sev1.png",
     backgroundImg: "fgdfa.png",
   },
@@ -84,8 +85,9 @@ const services = [
   {
     id: "airport",
     heading: "Airport Ads",
-    para: "Connect with Premium Customers",
-    para2: "IN THE MIDDLE OF THE MOVIE MAGIC.",
+    subHeading: "Connect with Premium Customers",
+    subHeading2: "WHERE EVERY JOURNEY BEGINS.",
+    para: "Choose airports, terminals and premium advertising spaces across India. Reach travellers and decision-makers where journeys begin.",
     imgSrc: "sev2.png",
     backgroundImg: "gflkdjfasd.png",
   },
@@ -93,8 +95,9 @@ const services = [
   {
     id: "digital",
     heading: "Digital Marketing",
-    para: "Get More Customers",
-    para2: "IN THE MIDDLE OF THE MOVIE MAGIC.",
+    subHeading: "Get More Customers",
+    subHeading2: " ON EVERY SCROLL.",
+    para: "Choose the platforms your audience uses, from Instagram and Google to Facebook and YouTube. Build visibility, engagement and enquiries.",
     imgSrc: "sev3.png",
     backgroundImg: "fdshlkasdf.png",
   },
@@ -102,16 +105,18 @@ const services = [
   {
     id: "outdoor",
     heading: "Outdoor Advertising",
-    para: "Make Your Brand Popular in the City",
-    para2: "IN THE MIDDLE OF THE MOVIE MAGIC.",
+    subHeading: "Make Your Brand Popular in the City",
+    subHeading2: " ALL OVER THE CITY.",
+    para: "Choose cities and high-traffic locations, from highways to metro stations. Keep your brand visible where people live, work and commute.",
     imgSrc: "sev4.png",
     backgroundImg: "fdklfjhasdfkas.png",
   },
   {
     id: "print",
     heading: "Print Media",
-    para: "Build Customer Trust",
-    para2: "IN THE MIDDLE OF THE MOVIE MAGIC.",
+    subHeading: "Build Customer Trust",
+    subHeading2: " IN EVERY MORNING READ.",
+    para: "Choose newspapers, publications and regional editions across India. Put your brand in readers' hands through trusted print platforms.",
     imgSrc: "sev5.png",
     backgroundImg: "dlfhdslkfasdf.png",
   },
@@ -195,7 +200,6 @@ export default function Home() {
           <span className="text-(--color-highlight) text-4xl">BRAND?</span>
         </div>
       </div>
-
       <div>
         <div className="sm:flex md:flex-row-reverse justify-between">
           <p className="">03 — The solution</p>
@@ -216,6 +220,7 @@ export default function Home() {
                     src={`/images/showcase/${img}`}
                     alt="dotvisible_showcaseImg"
                     fill
+                    sizes="50vw"
                   />
                 </div>
               );
@@ -228,7 +233,7 @@ export default function Home() {
           brand .
         </p>
       </div>
-      <div className=" my-10 relative">
+      <div className="my-10 relative">
         <div className="flex h-100 md:min-h-190 w-full items-center justify-center  flex-wrap rounded-2xl bg-black p-6">
           <p
             style={{
@@ -250,37 +255,31 @@ export default function Home() {
             alt="dotvisible_brand_logo_white"
           />
         </div>
-        <div className="mt-10">
-          <p className="text-2xl text-center text-(--color-highlight)">
-            Let’s see where we can place
-          </p>
-          <p className="text-6xl md:text-8xl font-bold text-center">
-            YOUR BRAND
-          </p>
+      </div>{" "}
+      <div className="mt-10">
+        <p className="text-2xl text-center text-(--color-highlight)">
+          Let’s see where we can place
+        </p>
+        <p className="text-6xl md:text-8xl font-bold text-center">YOUR BRAND</p>
 
-          <div className="mt-10 flex items-center justify-center flex-wrap relative z-10">
-            {services.map((service, index) => {
-              return (
-                <div
-                  key={service.id}
-                  onClick={() => {
-                    showService(service.id);
-                  }}
-                  className="bg-(--color-highlight) w-50 sm:w-55 h-60 m-2 p-2 rounded-2xl button"
-                >
-                  <div className="w-full h-30 mb-5 relative overflow-hidden rounded-xl">
-                    <Image
-                      fill
-                      src={`/images/service/${service.imgSrc}`}
-                      alt={`dotvisible_serviceImg-${service.heading}`}
-                    />
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <div className="w-[95%] text-white">
-                      <p className="text-md font-medium">{service.heading}</p>
-                      <p className="text-[.8rem]">{service.para}</p>
+        <div className="mt-10 flex items-center justify-center flex-wrap relative z-0">
+          {services.map((service, index) => {
+            return (
+              <div
+                typeof="button"
+                key={service.id}
+                onClick={() => {
+                  showService(service.id);
+                }}
+                className="w-45 sm:w-60 h-60 sm:h-80  p-2 rounded-2xl button relative z-10"
+              >
+                <div className="w-full h-full mb-5 p-5 flex items-end relative overflow-hidden rounded-xl">
+                  <div className="flex justify-between  relative z-10">
+                    <div className=" sm:w-[95%]  h-25 text-white">
+                      <p className=" text-md font-medium">{service.heading}</p>
+                      <p className="text-[.8rem]">{service.subHeading}</p>
                     </div>
-                    <div className="w-7 h-7 p-2 bg-black rounded-[50%] relative">
+                    <div className="w-7 h-7 ml-4 p-2 bg-black rounded-[50%] relative hidden sm:block">
                       <Image
                         fill
                         src={`/images/fdskafhasdflkasdhfs.svg`}
@@ -288,37 +287,77 @@ export default function Home() {
                       />
                     </div>
                   </div>
-                </div>
-              );
-            })}
-          </div>
-          <div className="p-20 absolute flex justify-center items-center w-full h-full top-0 left-0">
-            {activeService && (
-              <div className="p-10 bg-white text-white w-full lg:h-200 relative border-b border-white z-20 rounded-2xl overflow-hidden">
-                <Image
-                  fill
-                  src={`/images/service/${activeService.imgSrc}`}
-                  alt={`dotvisible_serviceImg-${activeService.heading}`}
-                  className="-z-20"
-                />
-                <Image
-                  width={100}
-                  height={100}
-                  src={`/images/brandlogowhite.svg`}
-                  alt="dotvisible_logo_white"
-                  className="w-100 h-20"
-                />
+                  <Image
+                    fill
+                    sizes="50vw"
+                    src={`/images/service/${service.imgSrc}`}
+                    alt={`dotvisible_serviceImg-${service.heading}`}
+                    className="-z-10"
+                  />
 
-                <h2 className="text-2xl font-bold mb-2">
-                  {activeService.heading}
-                </h2>
-                <p className="text-gray-700 leading-relaxed">
-                  {activeService.para}
-                </p>
-                <div className="w-full h-full bg-black/70 absolute top-0 left-0 -z-10"></div>
+                  <div className=" absolute bottom-0  left-0 w-full h-full bg-black mask-linear-to-b mask-t-to-100% z-0"></div>
+                </div>
               </div>
-            )}
-          </div>
+            );
+          })}
+          {activeService && (
+            <div className="w-full h-full absolute top-0 left-0 z-10 bg-black  rounded-2xl">
+              <div className="p-5 flex justify-center items-center w-full h-full ">
+                <div className="py-5  bg-white text-white w-full h-135  border-(--color-primary) border-5 relative rounded-2xl overflow-hidden z-20">
+                  <Image
+                    fill
+                    sizes="20vw"
+                    src={`/images/service/${activeService.imgSrc}`}
+                    alt={`dotvisible_serviceImg-${activeService.heading}`}
+                    className="-z-20"
+                  />
+                  <div className="w-full pr-5  flex justify-between mb-20 pl-10">
+                    <Image
+                      width={100}
+                      height={100}
+                      src={`/images/brandlogowhite.svg`}
+                      alt="dotvisible_logo_white"
+                      className="w-30 md:w-50 "
+                    />
+                    <div
+                      onClick={() => {
+                        showService(null);
+                      }}
+                      className="button w-7 h-7 rounded-[50%] flex justify-center items-center mt-2  "
+                    >
+                      <div className="w-7 h-1 bg-(--color-highlight) absolute rotate-45 rounded-2xl"></div>
+                      <div className="w-7 h-1 bg-(--color-highlight) absolute -rotate-45 rounded-2xl">
+                        {" "}
+                      </div>
+                    </div>
+                  </div>
+                  <div className=" px-10 ">
+                    <div className="rainbow-box bg-black! w-fit h-fit sm:h-12  px-5 py-2 mb-5">
+                      <h2 className="text-lg font-medium">
+                        {activeService.heading}
+                      </h2>
+                    </div>
+                    <p className="text-4xl md:text-6xl font-medium mt-5">
+                      YOUR BRAND
+                    </p>
+                    <p className=" font-bold text-xl md:text-5xl mb-5 leading-relaxed inline-block bg-linear-to-r from-[#FFBC5A] via-[#E8540F] to-[#B32A05] bg-clip-text text-transparent">
+                      {activeService.subHeading2}
+                    </p>
+                    <p className="text-sm sm:text-lg">{activeService.para}</p>
+                    <div className="w-fit mt-5">
+                      <Link href={`/contact`}>
+                        <div className="button glassEffect text-white h-10 px-5 py-2 rounded-2xl hover:border-b border-white">
+                          <p>Know More</p>
+                        </div>
+                      </Link>
+                    </div>
+                  </div>
+
+                  <div className="w-full h-full bg-black/80 absolute top-0 left-0 -z-10"></div>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </div>
