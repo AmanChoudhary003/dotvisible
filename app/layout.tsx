@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import Navbar from "./components/navbar";
 import Footer from "./components/footer";
+import WhatsAppButton from "./components/whatsapp";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Navbar />
 
         {children}
+        <WhatsAppButton />
         <Footer />
       </body>
     </html>

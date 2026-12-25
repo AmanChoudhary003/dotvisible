@@ -2,9 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import SwiperCards from "./components/swipercards";
 import FlexCarousel from "./components/flexcarousel";
+import FlexAccordian from "./components/flexAccordian";
+
+import { gsap, SplitText, useGSAP } from "@/lib/gsap";
 
 // flexcarousel content
 const flexCarouselContent = [
@@ -122,16 +125,66 @@ const services = [
   },
 ];
 export default function Home() {
+  const headContainerRef = useRef<HTMLDivElement>(null);
+
   const [isServiceOpen, setServiceOpen] = useState<string>("");
 
   const showService = (id: any) => {
     setServiceOpen((prevId) => (prevId === id ? null : id));
   };
 
+  useGSAP(
+    () => {
+      let split: SplitText | undefined;
+      let cancelled = false;
+
+      document.fonts.ready.then(() => {
+        if (cancelled || !headContainerRef.current) return;
+
+        // Split all text blocks marked with .fadeIn into lines
+        split = SplitText.create(".fadeIn", {
+          type: "lines",
+          mask: "lines",
+        });
+
+        const tl = gsap.timeline({
+          defaults: { ease: "power3.out" },
+        });
+
+        // 1. Animate all split lines in sequence
+        tl.from(split.lines, {
+          yPercent: 100,
+          autoAlpha: 0,
+          duration: 1,
+          stagger: 0.1,
+          clearProps: "transform",
+        })
+          // 2. Fade/lift the buttons in right after the last line starts settling
+          .from(
+            ".fadeIn-btn",
+            {
+              y: 16,
+              autoAlpha: 0,
+              duration: 0.6,
+              stagger: 0.1,
+              clearProps: "transform",
+            },
+            "-=0.35",
+          );
+      });
+
+      return () => {
+        cancelled = true;
+        split?.revert();
+      };
+    },
+    { scope: headContainerRef },
+  );
+
   const activeService = services.find((s) => s.id === isServiceOpen);
   return (
     <div className="">
-      <div className="min-h-screen  w-full py-10 homeBanner relative">
+      <div className="min-h-screen  w-full py-10 homeBanner flex justify-center items-center relative">
         <Image
           className="z-0"
           fill
@@ -141,20 +194,40 @@ export default function Home() {
         />
         <div className="w-full h-full bg-black/70 top-0 left-0 absolute z-10 "></div>
 
-        <div className="w-full h-[90%] absolute z-20 flex justify-center items-end">
-          <Link href={``}>
-            <div className="button glassEffect text-white h-10 px-5 py-2 rounded-2xl hover:border-b border-white">
-              <p>Know More</p>
-            </div>
-          </Link>
+        <div
+          ref={headContainerRef}
+          className=" homeBannerPara relative text-(--color-primary) z-30 text-center"
+        >
+          <p className="fadeIn text-(--color-highlight) font-medium  ">
+            BEYOND THE ORDINARY
+          </p>
+          <p className="fadeIn text-4xl sm:text-8xl font-bold my-5">
+            Your brand deserves <br /> to be seen.
+          </p>
+          <p className="fadeIn w-full md:w-200 text-center justify-self-center  text-sm  sm:text-lg">
+            We bring brands into focus through powerful creative, strategic{" "}
+            thinking and experiences that make people stop, notice and remember.
+          </p>
+          <div className="flex justify-center items-center my-5">
+            <Link href={``} className="fadeIn-btn">
+              <div className="button mr-2 glassEffect relative text-white h-10 px-5 py-2 rounded-2xl hover:border-b border-white">
+                <p>How it works?</p>
+              </div>
+            </Link>
+            <Link href={``} className="fadeIn-btn">
+              <div className="button ml-2 glassEffect relative text-white h-10 px-5 py-2 rounded-2xl hover:border-b border-white">
+                <p>Know More</p>
+              </div>
+            </Link>
+          </div>
         </div>
       </div>
-      <div>
-        <div className="flex justify-between">
+      <div className="p-10">
+        <div className="mb-5 flex justify-between">
           <p className="hidden md:block">Out of the ordinary. Into focus.</p>
           <p>01 — Our perspective</p>
         </div>
-        <p className="text-2xl font-medium">
+        <p className="mb-5 text-2xl font-medium">
           Visibility is not just about being <i>seen</i>. It's about being{" "}
           <span className="text-(--color-highlight) ">remembered.</span>
         </p>
@@ -162,13 +235,15 @@ export default function Home() {
           <SwiperCards />
         </div>
       </div>
-      <div>
-        <p>02 — The PROBLEM</p>
-        <p className="text-2xl font-medium">
-          Your customers <br /> are everywhere.{" "}
-        </p>
+      <div className="pb-10">
+        <div className="px-10">
+          <p className="mb-5">02 — The Problem</p>
+          <p className="text-2xl font-medium">
+            Your customers <br /> are everywhere.{" "}
+          </p>
+        </div>
 
-        <div className="w-full h-50 md:h-100">
+        <div className="-mt-10 w-full h-50 md:h-100">
           <FlexCarousel
             items={flexCarouselContent}
             preset="liquid"
@@ -177,7 +252,7 @@ export default function Home() {
             gap={12}
             squeeze={0.2}
             // focusOnClick
-            captions
+            captions={false}
             fit="natural"
             radius={0}
             lensWidth={0.74}
@@ -195,45 +270,29 @@ export default function Home() {
             // captureWheel
           />
         </div>
-        <div className="text-end">
+        <div className="-mt-10 px-5 text-end">
           Is your{" "}
           <span className="text-(--color-highlight) text-4xl">BRAND?</span>
         </div>
       </div>
-      <div>
+      <div className="px-10 pb-10">
         <div className="sm:flex md:flex-row-reverse justify-between">
-          <p className="">03 — The solution</p>
+          <p className="mb-5">03 — The solution</p>
           <p className="text-2xl md:text-6xl">
             <span className="text-(--color-highlight) ">Everywhere</span> your{" "}
             <br /> brand needs to be
           </p>
         </div>
         <div className="lg:h-160 my-5 lg:overflow-hidden">
-          <div className="flex items-center justify-center flex-wrap ">
-            {showcaseImg.map((img, index) => {
-              return (
-                <div
-                  key={index}
-                  className="w-40 h-40 sm:w-60 sm:h-50 lg:w-130 0 lg:h-70 m-2 relative rounded-2xl overflow-hidden transition-all ease-in-out duration-300 lg:hover:h-80 lg:hover:w-170"
-                >
-                  <Image
-                    src={`/images/showcase/${img}`}
-                    alt="dotvisible_showcaseImg"
-                    fill
-                    sizes="50vw"
-                  />
-                </div>
-              );
-            })}
-          </div>
+          <FlexAccordian />
         </div>
-        <p className="text-2xl md:text-6xl  font-medium text-end">
+        <p className="text-xl md:text-6xl  font-medium text-end">
           We plan it, create it, put it out <br /> there and{" "}
           <span className="text-(--color-highlight) ">grow</span> your your
-          brand .
+          brand.
         </p>
       </div>
-      <div className="my-10 relative">
+      {/* <div className="my-10 relative">
         <div className="flex h-100 md:min-h-190 w-full items-center justify-center  flex-wrap rounded-2xl bg-black p-6">
           <p
             style={{
@@ -255,8 +314,36 @@ export default function Home() {
             alt="dotvisible_brand_logo_white"
           />
         </div>
+      </div>{" "} */}
+      <div className="mb-10 relative">
+        <div className="flex h-120 md:min-h-190 w-full items-center justify-center  flex-wrap  bg-black p-6">
+          <div className="relative">
+            <video
+              src="/videos/dfasdfsdafdsfgghfs.mp4"
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="h-64 w-full object-cover sm:h-96"
+            />
+            <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black mix-blend-darken">
+              <p className="select-none text-center text-4xl font-black uppercase tracking-tight text-white sm:text-6xl">
+                DON&apos;T JUST BE IN THE MARKET. <br />
+                BE IMPOSSIBLE TO MISS.
+              </p>
+            </div>
+          </div>
+          <p className="w-full text-(--color-highlight) text-center">WITH</p>
+          <Image
+            className="w-170 md:h-70"
+            height={100}
+            width={200}
+            src={`/images/brandlogowhite.svg`}
+            alt="dotvisible_brand_logo_white"
+          />
+        </div>
       </div>{" "}
-      <div className="mt-10">
+      <div className="my-10">
         <p className="text-2xl text-center text-(--color-highlight)">
           Let’s see where we can place
         </p>
@@ -346,7 +433,7 @@ export default function Home() {
                     <p className="text-sm sm:text-lg">{activeService.para}</p>
                     <div className="w-fit mt-5">
                       <Link href={`/contact`}>
-                        <div className="button glassEffect text-white h-10 px-5 py-2 rounded-2xl hover:border-b border-white">
+                        <div className="button glassEffect relative text-white h-10 px-5 py-2 rounded-2xl hover:border-b border-white">
                           <p>Know More</p>
                         </div>
                       </Link>

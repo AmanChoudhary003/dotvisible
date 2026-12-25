@@ -4,18 +4,18 @@ import Link from "next/link";
 const social = [
   {
     head: "instagram",
-    imgSrc: "instalogo.svg",
+    imgSrc: "instagram.png",
     link: "",
   },
   {
     head: "facebook",
-    imgSrc: "facebooklogo.svg",
+    imgSrc: "facebook.png",
     link: "",
   },
 
   {
     head: "linkedin",
-    imgSrc: "linkedinlogo.svg",
+    imgSrc: "linkedin.png",
     link: "",
   },
 ];
@@ -44,68 +44,77 @@ const services = [
 ];
 export default function Footer() {
   return (
-    <div className="w-full h-fit p-10 pb-2  bg-black text-white rounded-t-2xl relative">
-      <div className="h-fit">
-        <div className="flex items-center justify-between mb-7">
-          <div className="w-30 h-10 relative">
+    <div className="w-full h-110 p-10  pb-2  bg-black border-t border-white text-white rounded-t-2xl relative">
+      <div className="">
+        <div className="flex justify-between items-center sm:items-end mb-7">
+          <div className="w-30 md:w-80  h-20 md:h-20 relative ">
             <Image
               fill
-              sizes="50vw"
+              sizes="10vw"
               src={`/images/brandlogowhite.svg`}
               alt="dotvisible_logo"
             />
           </div>
-          <div className="bg-(--color-highlight) w-fit h-fit py-2  px-5 rounded-2xl button">
-            Contact Us
+          <Link href={`/contact`}>
+            {" "}
+            <div className="bg-(--color-highlight) w-fit h-fit text-[.7rem] sm:text-xl   py-2  px-5 rounded-2xl button">
+              Contact Us
+            </div>
+          </Link>
+        </div>
+        <div className="sm:flex justify-between ">
+          <div className="h-fit">
+            <p className="my-2 text-sm sm:text-xl">
+              Your visibility extension partner
+            </p>
+            <p className="text-sm">⭐ 4.9 rating on Google</p>
+            <div className="absolute sm:static bottom-5 left-5  w-fit h-fit flex my-5 ">
+              {social.map((x, index) => {
+                return (
+                  <Link key={index} href={`${x.link}`} className="ml-2">
+                    <div className="w-10 h-10  flex justify-center items-center hover:bg-(--color-highlight) rounded-2xl">
+                      <Image
+                        height={100}
+                        width={100}
+                        src={`/images/${x.imgSrc}`}
+                        alt={`dotivisible_${x.head}_logo`}
+                        className="w-7 h-7"
+                      />
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+          <div className="flex justify-between my-5 sm:my-0 text-[.7rem] md:text-sm lg:text-lg">
+            <div className="sm:mr-10">
+              <p className="text-(--color-highlight) font-medium ">
+                Our Services
+              </p>
+              <div className="">
+                {services.map((x, index) => {
+                  return (
+                    <Link key={index} href={`#`} className="">
+                      <p className="my-1 hover:border-b hover:border-b-(--color-highlight)"> {x.head}</p>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+            <div className="">
+              <p className="text-(--color-highlight) font-medium  mb-1">
+                Contact
+              </p>
+              <p>+91-73558 90917</p>
+              <p>info@dotivisible.in</p>
+              <p className="my-2">working pan India</p>
+            </div>
           </div>
         </div>
-        <p className="my-2">Your visibility extension partner</p>
-        <p>⭐ 4.9 rating on Google</p>
-        <div className="absolute sm:static bottom-14 left-5  w-fit h-fit flex ">
-          {social.map((x, index) => {
-            return (
-              <Link key={index} href={`${x.link}`} className="ml-2">
-                <div className="w-10 h-10 relative ">
-                  <Image
-                    fill
-                    sizes="10vw"
-                    src={`/images/${x.imgSrc}`}
-                    alt={`dotivisible_${x.head}_logo`}
-                  />
-                </div>
-              </Link>
-            );
-          })}
-        </div>
       </div>
-      <div className="flex justify-between my-5">
-        <div>
-          <p className="text-(--color-highlight) font-medium text-xl">
-            Our Services
-          </p>
-          <div className="text-sm">
-            {services.map((x, index) => {
-              return (
-                <Link key={index} href={`#`} className="">
-                  <p className="my-1"> {x.head}</p>
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-        <div className="text-sm">
-          <p className="text-(--color-highlight) font-medium text-xl mb-1">
-            Contact
-          </p>
-          <p>+91-73558 90917</p>
-          <p>info@dotivisible.in</p>
-          <p className="my-2">working pan India</p>
-        </div>
-      </div>
-
-      <div className="mt-20 border-t-2 ">
+      <div className=" absolute bottom-2 left-0 w-full text-white border-t-2 border-gray-800 ">
         <p className="text-[.6rem] mt-2 text-center">
-          Designed & developed by
+          Designed & developed by{" "}
           <Link
             href="https://www.aashidesignz.com"
             target="_blank"
