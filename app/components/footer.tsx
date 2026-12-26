@@ -5,12 +5,12 @@ const social = [
   {
     head: "instagram",
     imgSrc: "instagram.png",
-    link: "",
+    link: "https://www.instagram.com/dot_visible?fqnt=MW1jZGdsZXV1M3hhYw%3D%3D",
   },
   {
     head: "facebook",
     imgSrc: "facebook.png",
-    link: "",
+    link: "https://www.facebook.com/profile.php?id=61597058231439#",
   },
 
   {
@@ -71,7 +71,13 @@ export default function Footer() {
             <div className="absolute sm:static bottom-5 left-5  w-fit h-fit flex my-5 ">
               {social.map((x, index) => {
                 return (
-                  <Link key={index} href={`${x.link}`} className="ml-2">
+                  <Link
+                    key={index}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    href={`${x.link}`}
+                    className="ml-2"
+                  >
                     <div className="w-10 h-10  flex justify-center items-center hover:bg-(--color-highlight) rounded-2xl">
                       <Image
                         height={100}
@@ -95,7 +101,10 @@ export default function Footer() {
                 {services.map((x, index) => {
                   return (
                     <Link key={index} href={`#`} className="">
-                      <p className="my-1 hover:border-b hover:border-b-(--color-highlight)"> {x.head}</p>
+                      <p className="my-1 hover:border-b hover:border-b-(--color-highlight)">
+                        {" "}
+                        {x.head}
+                      </p>
                     </Link>
                   );
                 })}

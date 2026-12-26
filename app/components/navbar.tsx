@@ -31,40 +31,42 @@ export default function Navbar({ navLinks = links }) {
     <header className="fixed top-7 left-0 w-full h-fit  px-5 z-100 flex items-center justify-center">
       <div className="w-full">
         {/* desktop navbar */}
-        <div className=" bg-(--color-highlight)/40 backdrop-blur-3xl  px-2 md:px-20  hidden md:flex justify-center items-center rounded-full  border-b border-white ">
-          {navLinks.slice(0, 2).map((x) => (
+        <div className="flex justify-center items-center">
+          <div className=" bg-(--color-highlight)/40 backdrop-blur-3xl w-fit  px-2 md:px-20  hidden md:flex justify-center items-center rounded-full  border-b border-white ">
+            {navLinks.slice(0, 2).map((x) => (
+              <Link
+                key={x.link}
+                href={x.link}
+                onClick={() => setIsOpen(false)}
+                className="w-fit py-1 text-md text-white transition-all hover:border-b hover:text-white mx-5"
+              >
+                {x.head}
+              </Link>
+            ))}
             <Link
-              key={x.link}
-              href={x.link}
-              onClick={() => setIsOpen(false)}
-              className="w-fit py-1 text-md text-white transition-all hover:border-b hover:text-white mx-5"
+              href="/"
+              className=" relative block h-10 w-20 shrink-0 lg:h-10 lg:w-26 my-2 mx-5"
             >
-              {x.head}
+              <Image
+                className="h-full w-full object-contain"
+                width={160}
+                height={80}
+                src="/images/brandlogowhite.svg"
+                alt="dotvisible_logo"
+                loading="eager"
+              />
             </Link>
-          ))}
-          <Link
-            href="/"
-            className=" relative block h-10 w-20 shrink-0 lg:h-10 lg:w-26 my-2 mx-5"
-          >
-            <Image
-              className="h-full w-full object-contain"
-              width={160}
-              height={80}
-              src="/images/brandlogowhite.svg"
-              alt="dotvisible_logo"
-              loading="eager"
-            />
-          </Link>
-          {navLinks.slice(2).map((x) => (
-            <Link
-              key={x.link}
-              href={x.link}
-              onClick={() => setIsOpen(false)}
-              className="w-fit py-1 text-md text-white transition-all hover:border-b hover:text-white mx-5"
-            >
-              {x.head}
-            </Link>
-          ))}
+            {navLinks.slice(2).map((x) => (
+              <Link
+                key={x.link}
+                href={x.link}
+                onClick={() => setIsOpen(false)}
+                className="w-fit py-1 text-md text-white transition-all hover:border-b hover:text-white mx-5"
+              >
+                {x.head}
+              </Link>
+            ))}
+          </div>
         </div>
 
         {/* mobile version */}

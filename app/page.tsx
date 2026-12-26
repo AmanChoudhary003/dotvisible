@@ -110,7 +110,7 @@ const services = [
   },
 ];
 
-const videoId = "egEPgS6UNwY";
+const videoId = "JaJySkBZ2Rg";
 
 export default function Home() {
   const headContainerRef = useRef<HTMLDivElement>(null);
@@ -167,7 +167,7 @@ export default function Home() {
 
         {/* Static fallback for users who prefer reduced motion */}
         <img
-          src="/hero-poster.jpg"
+          src="/images/lafhsdalfhsdfhasdflsf.jpg"
           alt=""
           aria-hidden="true"
           className="hidden h-full w-full object-cover motion-reduce:block motion-reduce:absolute motion-reduce:inset-0"
