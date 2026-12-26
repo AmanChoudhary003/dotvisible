@@ -19,7 +19,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={` ${poppins.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col relative">
+        <div className="absolute top-0 left-0 w-full h-5 z-100 text-center bg-black text-white">
+          {" "}
+          Site under maintainance
+        </div>
         <Navbar />
 
         {children}

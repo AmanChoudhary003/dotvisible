@@ -13,6 +13,7 @@ const links = [
     head: "Solution",
     link: "/#solution",
   },
+
   {
     head: "Our Work",
     link: "/#ourwork",
@@ -27,78 +28,99 @@ export default function Navbar({ navLinks = links }) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <header
-      className={`fixed  top-0 left-0 z-100 h-fit w-full transition-all ease-in-out duration-300  lg:bg-transparent! rounded-b-xl   px-5 lg:border-none 
-        ${isOpen ? "backdrop-blur-3xl bg-(--color-highlight)/50" : "bg-transparent!"}
-        `}
-    >
-      <div className="flex w-full items-center justify-between py-2 lg:grid lg:grid-cols-3">
-        {/* Left: Logo */}
-        <Link
-          href="/"
-          className=" relative block h-15 w-30 shrink-0 lg:h-20 lg:w-40"
-        >
-          <Image
-            className="h-full w-full object-contain"
-            width={160}
-            height={80}
-            src="/images/brandlogowhite.svg"
-            alt="dotvisible_logo"
-            loading="eager"
-          />
-        </Link>
-
-        {/* Center: Desktop Nav */}
-        <nav
-          aria-label="Primary"
-          className="backdrop-blur-3xl relative bg-(--color-highlight)/40! opacity-100 border-b-[.1rem] border-t border-white  hidden items-center justify-center gap-6 rounded-4xl px-20 py-3 lg:flex lg:justify-self-center"
-        >
-          {navLinks.map((x) => (
-            <Link
-              key={x.link}
-              href={x.link}
-              className="whitespace-nowrap py-1 text-xl text-white/60 transition-all hover:border-b hover:text-white"
-            >
-              {x.head}
-            </Link>
-          ))}
-        </nav>
-
-        {/* Right: Mobile Toggle (empty slot on desktop comes free from grid) */}
-        <div className="glassEffect relative p-2 flex items-center justify-end lg:hidden  rounded-2xl">
-          <button
-            type="button"
-            aria-expanded={isOpen}
-            aria-label="Toggle navigation menu"
-            onClick={() => setIsOpen((prev) => !prev)}
-            id="nav-icon"
-            className={` ${isOpen ? "open" : ""}`}
-          >
-            <span />
-            <span />
-            <span />
-            <span />
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Drawer */}
-      <div
-        className={`overflow-hidden  transition-all duration-500 ease-in-out lg:hidden ${
-          isOpen ? "max-h-64 py-5" : "max-h-0 py-0"
-        }`}
-      >
-        <div className="flex flex-col gap-2">
-          {navLinks.map((x) => (
+    <header className="fixed top-7 left-0 w-full h-fit  px-5 z-100 flex items-center justify-center">
+      <div className="w-full">
+        {/* desktop navbar */}
+        <div className=" bg-(--color-highlight)/40 backdrop-blur-3xl  px-2 md:px-20  hidden md:flex justify-center items-center rounded-full  border-b border-white ">
+          {navLinks.slice(0, 2).map((x) => (
             <Link
               key={x.link}
               href={x.link}
               onClick={() => setIsOpen(false)}
-              className="w-fit py-1 text-xl text-white/60 transition-all hover:border-b hover:text-white"
+              className="w-fit py-1 text-md text-white transition-all hover:border-b hover:text-white mx-5"
             >
               {x.head}
             </Link>
           ))}
+          <Link
+            href="/"
+            className=" relative block h-10 w-20 shrink-0 lg:h-10 lg:w-26 my-2 mx-5"
+          >
+            <Image
+              className="h-full w-full object-contain"
+              width={160}
+              height={80}
+              src="/images/brandlogowhite.svg"
+              alt="dotvisible_logo"
+              loading="eager"
+            />
+          </Link>
+          {navLinks.slice(2).map((x) => (
+            <Link
+              key={x.link}
+              href={x.link}
+              onClick={() => setIsOpen(false)}
+              className="w-fit py-1 text-md text-white transition-all hover:border-b hover:text-white mx-5"
+            >
+              {x.head}
+            </Link>
+          ))}
+        </div>
+
+        {/* mobile version */}
+        <div className="w-full ">
+          <div className="md:hidden  bg-(--color-highlight)/40 backdrop-blur-3xl px-4 py-2 w-full h-fit relative z-100 rounded-full ">
+            <div className="flex justify-between items-center">
+              <Link
+                href="/"
+                className=" relative block h-10 w-20 shrink-0 lg:h-10 lg:w-26 "
+              >
+                <Image
+                  className="h-full w-full object-contain"
+                  width={160}
+                  height={80}
+                  src="/images/brandlogowhite.svg"
+                  alt="dotvisible_logo"
+                  loading="eager"
+                />
+              </Link>
+              {/* hamburgerbutton */}
+              <div className=" relative bg-white/50 p-1 flex items-center justify-end lg:hidden  rounded-full">
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  aria-label="Toggle navigation menu"
+                  onClick={() => setIsOpen((prev) => !prev)}
+                  id="nav-icon"
+                  className={` ${isOpen ? "open" : ""}`}
+                >
+                  <span />
+                  <span />
+                  <span />
+                  <span />
+                </button>
+              </div>
+            </div>
+          </div>
+          {/* mobile navLinks */}
+          <div
+            className={`overflow-hidden bg-(--color-highlight)/40 backdrop-blur-3xl  mt-5 transition-all duration-500 ease-in-out md:hidden rounded-4xl ${
+              isOpen ? "max-h-50 p-5  border-b border-white" : "max-h-0 p-0"
+            }`}
+          >
+            <div className="flex flex-col gap-2">
+              {navLinks.map((x) => (
+                <Link
+                  key={x.link}
+                  href={x.link}
+                  onClick={() => setIsOpen(false)}
+                  className="w-fit py-1 text-md text-white transition-all hover:border-b hover:text-white"
+                >
+                  {x.head}
+                </Link>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </header>
