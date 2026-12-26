@@ -2,24 +2,12 @@
 
 import Image from "next/image";
 import { useActionState, useState } from "react";
-import { submitContactForm, type FormState } from "../action/action";
 
 const SERVICE_OPTIONS = ["Cinema ads", "Outdoor", "Digital", "Not sure yet"];
 
-const initialState: FormState = {
-  success: false,
-  message: "",
-};
-
-
-
-
 export default function ContactForm() {
   const [selectedService, setSelectedService] = useState<string>("Cinema ads");
-  const [state, formAction, isPending] = useActionState(
-    submitContactForm,
-    initialState,
-  );
+
   return (
     <div className="min-h-screen p-5  pt-30 sm:p-0 bg-black -mb-5 sm:flex justify-center items-center">
       <div className=" text-white sm:mr-5">
@@ -61,7 +49,7 @@ export default function ContactForm() {
           <p className="mb-5 text-2xl sm:text-4xl text-center font-bold">
             Let's get you started!
           </p>
-          <form action={formAction} className="p-5   bg-white rounded-lg ">
+          <form action="" className="p-5   bg-white rounded-lg ">
             <div>
               <label
                 htmlFor="name"
@@ -153,13 +141,14 @@ export default function ContactForm() {
             <div className="pt-2">
               <button
                 type="submit"
-                disabled={isPending}
+                // disabled={isPending}
                 className="w-full rounded-full bg-[#111111] px-6 py-3.5 text-sm font-semibold text-white transition-opacity hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-60"
               >
-                {isPending ? "Sending..." : "Send message"}
+                {/* {isPending ? "Sending..." : "Send message"} */}
+                Send Message
               </button>
             </div>
-            {state.message && (
+            {/* {state.message && (
               <p
                 className={`text-center text-xs font-medium mt-5 ${
                   state.success ? "text-green-600" : "text-red-600"
@@ -167,7 +156,7 @@ export default function ContactForm() {
               >
                 {state.message}
               </p>
-            )}
+            )} */}
           </form>
         </div>
       </div>
