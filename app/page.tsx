@@ -223,7 +223,7 @@ export default function Home() {
           <p>01 — Our perspective</p>
         </div>
         <div className="sm:flex  justify-between my-10">
-          <p className=" sm:w-[45%] mb-5 sm:mb-0   text-4xl  lg:text-6xl font-medium">
+          <p className=" sm:w-[45%] mb-5 sm:mb-0   text-4xl  lg:text-5xl font-medium">
             Visibility is not just about being <i>seen</i>. It's about being{" "}
             <span className="text-(--color-highlight) ">remembered.</span>
           </p>
@@ -378,7 +378,7 @@ export default function Home() {
                   if (e.key === "Enter" || e.key === " ")
                     showService(service.id);
                 }}
-                className="w-45 sm:w-60 h-60 sm:h-80 p-2 rounded-2xl button relative cursor-pointer"
+                className="w-45 sm:w-55 h-60 sm:h-70 p-2 rounded-2xl button relative cursor-pointer"
               >
                 <div className="w-full h-full mb-5 p-5 flex items-end relative overflow-hidden rounded-xl">
                   <div className="flex justify-between relative z-30 w-full">

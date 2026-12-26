@@ -50,7 +50,7 @@ export default function SwiperCards({ sliderCards = cards }) {
         return (
           <SwiperSlide>
             <div key={index} className="m-2">
-              <div className="w-full h-80 sm:h-60 lg:h-120 relative rounded-2xl  overflow-hidden">
+              <div className="max-w-130 h-80 sm:h-60 lg:h-80 relative rounded-2xl  overflow-hidden">
                 <Image
                   fill
                   sizes="50vw"
