@@ -2,10 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import SwiperCards from "./components/swipercards";
 import FlexCarousel from "./components/flexcarousel";
 import FlexAccordian from "./components/flexAccordian";
+import YoutubeVid from "./components/youtubevid";
 
 import { gsap, SplitText, useGSAP } from "@/lib/gsap";
 
@@ -58,22 +59,6 @@ const flexCarouselContent = [
   },
 ];
 
-//showcase images
-
-const showcaseImg = [
-  "1a75f47c17ed1b3e2b58c20d3287228a402358c4.png",
-
-  "99aaf4c456e55148efe4a191d55e9371861991be.png",
-
-  "5048117f3100fb8a0bb302470cc9b61dde68fae7.png",
-
-  "810047969417078ec17c44eb65c93ea906ab2b91.png",
-
-  "d764117b9301d462c581ccf262599c2fc4bb73f8.png",
-
-  "e5c5ba6d7af558e370f98d304d34631d263e7c66.png",
-];
-
 const services = [
   {
     id: "cinema",
@@ -124,64 +109,38 @@ const services = [
     backgroundImg: "dlfhdslkfasdf.png",
   },
 ];
+
+const videoId = "egEPgS6UNwY";
+
 export default function Home() {
   const headContainerRef = useRef<HTMLDivElement>(null);
-
+  const [isVideoOpen, setIsVideoOpen] = useState(false);
   const [isServiceOpen, setServiceOpen] = useState<string>("");
 
   const showService = (id: any) => {
     setServiceOpen((prevId) => (prevId === id ? null : id));
   };
+  const activeService = services.find((s) => s.id === isServiceOpen);
 
+  // gsaP
   useGSAP(
     () => {
-      let split: SplitText | undefined;
-      let cancelled = false;
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
 
-      document.fonts.ready.then(() => {
-        if (cancelled || !headContainerRef.current) return;
-
-        // Split all text blocks marked with .fadeIn into lines
-        split = SplitText.create(".fadeIn", {
-          type: "lines",
-          mask: "lines",
-        });
-
-        const tl = gsap.timeline({
-          defaults: { ease: "power3.out" },
-        });
-
-        // 1. Animate all split lines in sequence
-        tl.from(split.lines, {
-          yPercent: 100,
-          autoAlpha: 0,
+      tl.fromTo(
+        ".split_line",
+        { autoAlpha: 0, y: 30 },
+        {
+          autoAlpha: 1,
+          y: 0,
           duration: 1,
-          stagger: 0.1,
-          clearProps: "transform",
-        })
-          // 2. Fade/lift the buttons in right after the last line starts settling
-          .from(
-            ".fadeIn-btn",
-            {
-              y: 16,
-              autoAlpha: 0,
-              duration: 0.6,
-              stagger: 0.1,
-              clearProps: "transform",
-            },
-            "-=0.35",
-          );
-      });
-
-      return () => {
-        cancelled = true;
-        split?.revert();
-      };
+          stagger: 0.15,
+        },
+      );
     },
     { scope: headContainerRef },
   );
 
-  const activeService = services.find((s) => s.id === isServiceOpen);
   return (
     <div className="">
       <div className="min-h-screen  w-full py-10 homeBanner flex justify-center items-center relative">
@@ -192,58 +151,105 @@ export default function Home() {
           alt="dotvisible_herobanner_img"
           loading="eager"
         />
+        <video
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover motion-reduce:hidden"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          poster="/images/dsfhdasfhslhfasd.jpeg"
+          aria-hidden="true"
+        >
+          {/* <source src="/mobilebg.webm" type="video/webm" /> */}
+          <source src="/videos/mobilebg.mp4" type="video/mp4" />
+        </video>
+
+        {/* Static fallback for users who prefer reduced motion */}
+        <img
+          src="/hero-poster.jpg"
+          alt=""
+          aria-hidden="true"
+          className="hidden h-full w-full object-cover motion-reduce:block motion-reduce:absolute motion-reduce:inset-0"
+        />
+
         <div className="w-full h-full bg-black/70 top-0 left-0 absolute z-10 "></div>
 
         <div
           ref={headContainerRef}
           className=" homeBannerPara relative text-(--color-primary) z-30 text-center"
         >
-          <p className="fadeIn text-(--color-highlight) font-medium  ">
+          <p className="split_line opacity-0 text-(--color-highlight) font-medium  ">
             BEYOND THE ORDINARY
           </p>
-          <p className="fadeIn text-4xl sm:text-8xl font-bold my-5">
+          <p className="split_line opacity-0 text-4xl sm:text-8xl font-bold my-5">
             Your brand deserves <br /> to be seen.
           </p>
-          <p className="fadeIn w-full md:w-200 text-center justify-self-center  text-sm  sm:text-lg">
+          <p className="split_line  p-2 opacity-0 w-full md:w-200 text-center justify-self-center text-sm  sm:text-lg">
             We bring brands into focus through powerful creative, strategic{" "}
             thinking and experiences that make people stop, notice and remember.
           </p>
           <div className="flex justify-center items-center my-5">
-            <Link href={``} className="fadeIn-btn">
-              <div className="button mr-2 glassEffect relative text-white h-10 px-5 py-2 rounded-2xl hover:border-b border-white">
-                <p>How it works?</p>
+            <div className="split_line">
+              <button
+                type="button"
+                onClick={() => setIsVideoOpen(true)}
+                className=" button ml-2 glassEffect relative text-white h-10 px-5 py-2 rounded-2xl hover:border-b border-white"
+              >
+                See How It Works?
+              </button>
+            </div>
+            <div className="">
+              <div className="split_line">
+                <Link href={`/contact`}>
+                  {" "}
+                  <div className="button ml-2 glassEffect relative text-white h-10 px-5 py-2 rounded-2xl hover:border-b border-white">
+                    <p>Know More</p>
+                  </div>
+                </Link>
               </div>
-            </Link>
-            <Link href={``} className="fadeIn-btn">
-              <div className="button ml-2 glassEffect relative text-white h-10 px-5 py-2 rounded-2xl hover:border-b border-white">
-                <p>Know More</p>
-              </div>
-            </Link>
+            </div>
+            <YoutubeVid
+              videoId={videoId}
+              isOpen={isVideoOpen}
+              onClose={() => setIsVideoOpen(false)}
+            />
           </div>
         </div>
       </div>
-      <div className="p-10">
-        <div className="mb-5 flex justify-between">
+      <div id="about" className="min-h-180 p-10 py-20 md:px-20 lg:px-50">
+        <div className="mb-10 flex justify-between ">
           <p className="hidden md:block">Out of the ordinary. Into focus.</p>
           <p>01 — Our perspective</p>
         </div>
-        <p className="mb-5 text-2xl font-medium">
-          Visibility is not just about being <i>seen</i>. It's about being{" "}
-          <span className="text-(--color-highlight) ">remembered.</span>
-        </p>
-        <div>
-          <SwiperCards />
+        <div className="sm:flex  justify-between my-10">
+          <p className=" sm:w-[45%] mb-5 sm:mb-0   text-4xl  lg:text-6xl font-medium">
+            Visibility is not just about being <i>seen</i>. It's about being{" "}
+            <span className="text-(--color-highlight) ">remembered.</span>
+          </p>
+          <div className="sm:w-[40%] self-baseline-last">
+            <p className="sm:text-2xl">
+              Every brand has a story. We help bring it to life through
+              creative, digital and real-world experiences that connect
+              businesses with people.
+            </p>
+            <p className="text-xl font-bold mt-2">
+              A CLEAR VISION. A LASTING IMPACT.
+            </p>
+          </div>
         </div>
+
+        <SwiperCards />
       </div>
-      <div className="pb-10">
-        <div className="px-10">
-          <p className="mb-5">02 — The Problem</p>
-          <p className="text-2xl font-medium">
+      <div className="pb-10 mb-10">
+        <div className="lg:px-50  md:px-20 px-10">
+          <p className="mb-10">02 — The Problem</p>
+          <p className="text-2xl lg:text-6xl font-medium ">
             Your customers <br /> are everywhere.{" "}
           </p>
         </div>
 
-        <div className="-mt-10 w-full h-50 md:h-100">
+        <div className="-mt-10 lg:-mt-20 w-full h-50 md:h-100 lg:h-150">
           <FlexCarousel
             items={flexCarouselContent}
             preset="liquid"
@@ -270,23 +276,25 @@ export default function Home() {
             // captureWheel
           />
         </div>
-        <div className="-mt-10 px-5 text-end">
+        <div className="-mt-10 text-2xl lg:text-4xl lg:px-50  px-10 text-end">
           Is your{" "}
-          <span className="text-(--color-highlight) text-4xl">BRAND?</span>
+          <span className="text-(--color-highlight) text-4xl lg:text-6xl">
+            BRAND?
+          </span>
         </div>
       </div>
-      <div className="px-10 pb-10">
+      <div id="ourwork" className="lg:px-50 md:px-20  px-10 pb-10">
         <div className="sm:flex md:flex-row-reverse justify-between">
-          <p className="mb-5">03 — The solution</p>
-          <p className="text-2xl md:text-6xl">
+          <p className="mb-10">03 — The solution</p>
+          <p className="text-2xl md:text-4xl lg:text-6xl">
             <span className="text-(--color-highlight) ">Everywhere</span> your{" "}
             <br /> brand needs to be
           </p>
         </div>
-        <div className="lg:h-160 my-5 lg:overflow-hidden">
+        <div className="lg:h-160 my-10 lg:overflow-hidden">
           <FlexAccordian />
         </div>
-        <p className="text-xl md:text-6xl  font-medium text-end">
+        <p className="text-xl md:text-4xl lg:text-6xl  font-medium text-end my-10">
           We plan it, create it, put it out <br /> there and{" "}
           <span className="text-(--color-highlight) ">grow</span> your your
           brand.
@@ -315,9 +323,9 @@ export default function Home() {
           />
         </div>
       </div>{" "} */}
-      <div className="mb-10 relative">
-        <div className="flex h-120 md:min-h-190 w-full items-center justify-center  flex-wrap  bg-black p-6">
-          <div className="relative">
+      <div className=" relative overflow-hidden">
+        <div className="flex h-fit md:min-h-190 w-full items-center justify-center  flex-wrap  bg-black p-6">
+          <div className="relative overflow-hidden">
             <video
               src="/videos/dfasdfsdafdsfgghfs.mp4"
               autoPlay
@@ -326,50 +334,62 @@ export default function Home() {
               playsInline
               className="h-64 w-full object-cover sm:h-96"
             />
-            <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black mix-blend-darken">
+            <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black  mix-blend-darken ">
               <p className="select-none text-center text-4xl font-black uppercase tracking-tight text-white sm:text-6xl">
                 DON&apos;T JUST BE IN THE MARKET. <br />
                 BE IMPOSSIBLE TO MISS.
               </p>
             </div>
           </div>
-          <p className="w-full text-(--color-highlight) text-center">WITH</p>
+          <p className="w-full text-(--color-highlight) md:text-4xl text-center mb-10 mb:m-0">
+            WITH
+          </p>
           <Image
-            className="w-170 md:h-70"
-            height={100}
-            width={200}
+            className=" lg:w-150 lg:h-fit"
+            height={600}
+            width={400}
             src={`/images/brandlogowhite.svg`}
             alt="dotvisible_brand_logo_white"
+            loading="eager"
           />
         </div>
       </div>{" "}
-      <div className="my-10">
-        <p className="text-2xl text-center text-(--color-highlight)">
-          Let’s see where we can place
-        </p>
-        <p className="text-6xl md:text-8xl font-bold text-center">YOUR BRAND</p>
-
-        <div className="mt-10 flex items-center justify-center flex-wrap relative z-0">
-          {services.map((service, index) => {
-            return (
+      <div
+        id="solution"
+        className={`${activeService ? "min-h-screen" : "min-h-screen lg:h-180"} lg:px-50  px-10 pt-20 pb-20 flex flex-wrap  justify-center -mb-5 relative`}
+      >
+        <div className="w-full relative z-50">
+          <p className="text-2xl text-center text-(--color-highlight)">
+            Let’s see where we can place
+          </p>
+          <p className="text-6xl md:text-8xl font-bold text-center">
+            YOUR BRAND
+          </p>
+        </div>
+        <div className="w-full">
+          <div className="flex items-center justify-center flex-wrap relative z-0 lg:-mt-20">
+            {services.map((service) => (
               <div
-                typeof="button"
                 key={service.id}
-                onClick={() => {
-                  showService(service.id);
+                role="button"
+                tabIndex={0}
+                onClick={() => showService(service.id)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ")
+                    showService(service.id);
                 }}
-                className="w-45 sm:w-60 h-60 sm:h-80  p-2 rounded-2xl button relative z-10"
+                className="w-45 sm:w-60 h-60 sm:h-80 p-2 rounded-2xl button relative cursor-pointer"
               >
                 <div className="w-full h-full mb-5 p-5 flex items-end relative overflow-hidden rounded-xl">
-                  <div className="flex justify-between  relative z-10">
-                    <div className=" sm:w-[95%]  h-25 text-white">
-                      <p className=" text-md font-medium">{service.heading}</p>
+                  <div className="flex justify-between relative z-30 w-full">
+                    <div className="sm:w-[95%] h-25 text-white">
+                      <p className="text-md font-medium">{service.heading}</p>
                       <p className="text-[.8rem]">{service.subHeading}</p>
                     </div>
-                    <div className="w-7 h-7 ml-4 p-2 bg-black rounded-[50%] relative hidden sm:block">
+                    <div className="w-7 h-7 ml-4 p-2 bg-black rounded-full relative hidden sm:block">
                       <Image
                         fill
-                        src={`/images/fdskafhasdflkasdhfs.svg`}
+                        src="/images/fdskafhasdflkasdhfs.svg"
                         alt="arrow_left"
                       />
                     </div>
@@ -379,73 +399,78 @@ export default function Home() {
                     sizes="50vw"
                     src={`/images/service/${service.imgSrc}`}
                     alt={`dotvisible_serviceImg-${service.heading}`}
-                    className="-z-10"
+                    className="-z-10 object-cover"
                   />
-
-                  <div className=" absolute bottom-0  left-0 w-full h-full bg-black mask-linear-to-b mask-t-to-100% z-0"></div>
+                  <div className="absolute bottom-0 left-0 w-full h-full bg-black mask-linear-to-b mask-t-to-100% z-20" />
                 </div>
               </div>
-            );
-          })}
-          {activeService && (
-            <div className="w-full h-full absolute top-0 left-0 z-10 bg-black  rounded-2xl">
-              <div className="p-5 flex justify-center items-center w-full h-full ">
-                <div className="py-5  bg-white text-white w-full h-135  border-(--color-primary) border-5 relative rounded-2xl overflow-hidden z-20">
-                  <Image
-                    fill
-                    sizes="20vw"
-                    src={`/images/service/${activeService.imgSrc}`}
-                    alt={`dotvisible_serviceImg-${activeService.heading}`}
-                    className="-z-20"
-                  />
-                  <div className="w-full pr-5  flex justify-between mb-20 pl-10">
-                    <Image
-                      width={100}
-                      height={100}
-                      src={`/images/brandlogowhite.svg`}
-                      alt="dotvisible_logo_white"
-                      className="w-30 md:w-50 "
-                    />
-                    <div
-                      onClick={() => {
-                        showService(null);
-                      }}
-                      className="button w-7 h-7 rounded-[50%] flex justify-center items-center mt-2  "
-                    >
-                      <div className="w-7 h-1 bg-(--color-highlight) absolute rotate-45 rounded-2xl"></div>
-                      <div className="w-7 h-1 bg-(--color-highlight) absolute -rotate-45 rounded-2xl">
-                        {" "}
-                      </div>
-                    </div>
-                  </div>
-                  <div className=" px-10 ">
-                    <div className="rainbow-box bg-black! w-fit h-fit sm:h-12  px-5 py-2 mb-5">
-                      <h2 className="text-lg font-medium">
-                        {activeService.heading}
-                      </h2>
-                    </div>
-                    <p className="text-4xl md:text-6xl font-medium mt-5">
-                      YOUR BRAND
-                    </p>
-                    <p className=" font-bold text-xl md:text-5xl mb-5 leading-relaxed inline-block bg-linear-to-r from-[#FFBC5A] via-[#E8540F] to-[#B32A05] bg-clip-text text-transparent">
-                      {activeService.subHeading2}
-                    </p>
-                    <p className="text-sm sm:text-lg">{activeService.para}</p>
-                    <div className="w-fit mt-5">
-                      <Link href={`/contact`}>
-                        <div className="button glassEffect relative text-white h-10 px-5 py-2 rounded-2xl hover:border-b border-white">
-                          <p>Know More</p>
-                        </div>
-                      </Link>
-                    </div>
-                  </div>
-
-                  <div className="w-full h-full bg-black/80 absolute top-0 left-0 -z-10"></div>
-                </div>
-              </div>
-            </div>
-          )}
+            ))}
+          </div>
         </div>
+        {activeService && (
+          <div className="w-full h-full absolute top-0 left-0 inset-0 backdrop-blur-[28px] bg-black/50 z-30" />
+        )}
+        {activeService && (
+          <div
+            onClick={() => showService(null)}
+            className="absolute inset-0 z-50 flex items-center justify-center p-4 sm:p-10 "
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="relative z-10 py-5 pb-10 bg-black text-white w-full max-w-5xl max-h-[90vh] overflow-y-auto border-(--color-primary) border-5 rounded-2xl"
+            >
+              <Image
+                fill
+                sizes="(max-width: 768px) 100vw, 900px"
+                src={`/images/service/${activeService.imgSrc}`}
+                alt={`dotvisible_serviceImg-${activeService.heading}`}
+                className="-z-20 object-cover rounded-2xl"
+              />
+              <div className="w-full pr-5 flex justify-between items-center mb-12 pl-6 sm:pl-10">
+                <Image
+                  width={100}
+                  height={100}
+                  src="/images/brandlogowhite.svg"
+                  alt="dotvisible_logo_white"
+                  className="w-30 md:w-50"
+                />
+                <button
+                  type="button"
+                  aria-label="Close service"
+                  onClick={() => showService(null)}
+                  className="button w-7 h-7 rounded-full flex justify-center items-center relative cursor-pointer"
+                >
+                  <span className="w-7 h-1 bg-(--color-highlight) absolute rotate-45 rounded-2xl" />
+                  <span className="w-7 h-1 bg-(--color-highlight) absolute -rotate-45 rounded-2xl" />
+                </button>
+              </div>
+
+              <div className="px-6 sm:px-10">
+                <div className="rainbow-box bg-black! w-fit h-fit sm:h-12 px-5 py-2 mb-5">
+                  <h2 className="text-lg font-medium">
+                    {activeService.heading}
+                  </h2>
+                </div>
+                <p className="text-4xl md:text-6xl font-medium mt-5">
+                  YOUR BRAND
+                </p>
+                <p className="font-bold text-xl md:text-5xl mb-5 leading-relaxed inline-block bg-linear-to-r from-[#FFBC5A] via-[#E8540F] to-[#B32A05] bg-clip-text text-transparent">
+                  {activeService.subHeading2}
+                </p>
+                <p className="text-sm sm:text-lg">{activeService.para}</p>
+                <div className="w-fit mt-5">
+                  <Link href="/contact">
+                    <div className="button glassEffect relative text-white h-10 px-5 py-2 rounded-2xl hover:border-b border-white">
+                      <p>Know More</p>
+                    </div>
+                  </Link>
+                </div>
+              </div>
+
+              <div className="w-full h-full bg-black/80 absolute inset-0 -z-10 rounded-2xl" />
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

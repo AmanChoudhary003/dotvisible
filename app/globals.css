@@ -5,7 +5,9 @@
   --color-primary: #fffae7;
   --font-sans: var(--font-poppins), sans-serif;
 }
-
+html {
+  scroll-behavior: smooth;
+}
 body {
   background-color: var(--color-primary);
   font: var(--font-sans);
