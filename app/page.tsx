@@ -356,9 +356,9 @@ export default function Home() {
       </div>{" "}
       <div
         id="solution"
-        className={`${activeService ? "min-h-screen" : "min-h-screen lg:h-180"} lg:px-50  px-10 pt-20 pb-20 flex flex-wrap  justify-center -mb-5 relative`}
+        className={`${activeService ? "min-h-screen" : " h-fit"} lg:px-50  px-10  py-20 -mb-5 relative`}
       >
-        <div className="w-full relative z-50">
+        <div className="w-full h-fit  relative z-50 mb-10">
           <p className="text-2xl text-center text-(--color-highlight)">
             Let’s see where we can place
           </p>
@@ -366,8 +366,8 @@ export default function Home() {
             YOUR BRAND
           </p>
         </div>
-        <div className="w-full">
-          <div className="flex items-center justify-center flex-wrap relative z-0 lg:-mt-20">
+        <div className="w-full ">
+          <div className="flex items-center justify-center flex-wrap relative z-0 lg:mt-0">
             {services.map((service) => (
               <div
                 key={service.id}
