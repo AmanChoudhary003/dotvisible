@@ -24,8 +24,8 @@ body {
 }
 
 .glassEffect {
-  /* position: relative; */
-  background: rgba(65, 62, 59, 0.35);
+  position: relative;
+
   backdrop-filter: blur(18px) saturate(130%);
   -webkit-backdrop-filter: blur(18px) saturate(130%);
   /* box-shadow:

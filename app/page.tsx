@@ -194,16 +194,16 @@ export default function Home() {
               <button
                 type="button"
                 onClick={() => setIsVideoOpen(true)}
-                className=" button ml-2 glassEffect relative text-white h-10 px-5 py-2 rounded-2xl hover:border-b border-white"
+                className="glassEffect button ml-2 bg-(--color-highlight)/60  backdrop-blur-3xl relative text-white  h-10 px-5 py-2 rounded-4xl hover:border-b border-white"
               >
-                See How It Works?
+                <p className=" font-medium">How it works?</p>
               </button>
             </div>
             <div className="">
               <div className="split_line">
                 <Link href={`/contact`}>
                   {" "}
-                  <div className="button ml-2 glassEffect relative text-white h-10 px-5 py-2 rounded-2xl hover:border-b border-white">
+                  <div className="button ml-2 glassEffect relative text-white h-10 px-5 py-2 rounded-4xl hover:border-b border-white">
                     <p>Know More</p>
                   </div>
                 </Link>

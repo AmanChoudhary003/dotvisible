@@ -32,7 +32,7 @@ export default function Navbar({ navLinks = links }) {
       <div className="w-full">
         {/* desktop navbar */}
         <div className="flex justify-center items-center">
-          <div className=" bg-(--color-highlight)/40 backdrop-blur-3xl w-fit  px-2 md:px-20  hidden md:flex justify-center items-center rounded-full  border-b border-white ">
+          <div className="glassEffect bg-(--color-highlight)/40 backdrop-blur-3xl w-fit  px-2 md:px-20  hidden md:flex justify-center items-center rounded-full border-b border-white  ">
             {navLinks.slice(0, 2).map((x) => (
               <Link
                 key={x.link}
