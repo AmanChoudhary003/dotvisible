@@ -9,7 +9,7 @@ export default function ContactForm() {
   const [selectedService, setSelectedService] = useState<string>("Cinema ads");
 
   return (
-    <div className="min-h-screen p-5  pt-30 sm:p-0 bg-black -mb-5 sm:flex justify-center items-center">
+    <div className="min-h-screen p-5  pt-30 sm:p-0 sm:pb-10 bg-black -mb-5 sm:flex justify-center items-center">
       <div className=" text-white sm:mr-5">
         <p>
           <i>Let’s start something together.</i>
