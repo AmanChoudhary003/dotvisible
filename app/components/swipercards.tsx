@@ -9,16 +9,20 @@ import "swiper/css";
 
 const cards = [
   {
-    heading: "Be visible",
-    imgSrc: "asdfwetrghfh.jpg",
+    heading: "Airport Branding",
+    imgSrc: "fdsfgasd.png",
   },
   {
-    heading: "Be Remembered",
-    imgSrc: "asfsdfsadfsdaf.jpg",
+    heading: "Theater Ad",
+    imgSrc: "fdshfs.jpg",
   },
   {
-    heading: "Be connected",
-    imgSrc: "gfdjhgjgjhgfhfg.jpg",
+    heading: "Tenant Signage",
+    imgSrc: "fdfdksflgsd.jpeg",
+  },
+    {
+    heading: "Facade Hoarding",
+    imgSrc: "fjsdkhfsdlf.jpg",
   },
 ];
 
@@ -39,7 +43,7 @@ export default function SwiperCards({ sliderCards = cards }) {
       breakpoints={{
         0: { slidesPerView: 1 },
         640: { slidesPerView: 2 },
-        1024: { slidesPerView: 3 },
+        1440: { slidesPerView: 3 },
       }}
       autoplay={{
         delay: 3000,
@@ -50,12 +54,13 @@ export default function SwiperCards({ sliderCards = cards }) {
         return (
           <SwiperSlide>
             <div key={index} className="m-2">
-              <div className="max-w-130 h-80 sm:h-60 lg:h-80 relative rounded-2xl  overflow-hidden">
+              <div className="w-full h-65 lg:h-80 relative rounded-2xl  overflow-hidden">
                 <Image
                   fill
-                  sizes="50vw"
+                  sizes="90vw"
                   src={`/images/${slide.imgSrc}`}
                   alt="dotvisible_ad_placement_location"
+                  loading="eager"
                 />
               </div>
               <p className="mt-2">{slide.heading}</p>

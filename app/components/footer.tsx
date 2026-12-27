@@ -3,20 +3,26 @@ import Link from "next/link";
 
 const social = [
   {
-    head: "instagram",
+    head: "Instagram",
     imgSrc: "instagram.png",
     link: "https://www.instagram.com/dot_visible?fqnt=MW1jZGdsZXV1M3hhYw%3D%3D",
   },
   {
-    head: "facebook",
+    head: "Facebook",
     imgSrc: "facebook.png",
     link: "https://www.facebook.com/profile.php?id=61597058231439#",
   },
 
   {
-    head: "linkedin",
+    head: "Linkedin",
     imgSrc: "linkedin.png",
-    link: "",
+    link: "https://www.linkedin.com/company/dotvisible/home/",
+  },
+
+  {
+    head: "Youtube",
+    imgSrc: "youtube.png",
+    link: "https://www.youtube.com/@DotVisibleLLP",
   },
 ];
 

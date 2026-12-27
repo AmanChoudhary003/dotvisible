@@ -8,6 +8,9 @@
 html {
   scroll-behavior: smooth;
 }
+[id] {
+  scroll-margin-top: 140px;
+}
 body {
   background-color: var(--color-primary);
   font: var(--font-sans);
